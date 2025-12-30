@@ -1,11 +1,10 @@
 package com.example.demo.service;
 
-import com.example.demo.models.DanceLesson;
-import com.example.demo.models.DanceTeacher;
-import com.example.demo.repository.DanceLessonRepository;
+import com.example.demo.model.DanceTeacher;
 import com.example.demo.repository.DanceTeacherRepository;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+
 import java.util.List;
 
 @Stateless
@@ -14,9 +13,22 @@ public class DanceTeacherService {
     private DanceTeacherRepository teacherRepository;
 
     public List<DanceTeacher> getAll() {
-        return teacherRepository.getAll();
+        return teacherRepository.findAll();
     }
+
     public void save(DanceTeacher newTeacher) {
         teacherRepository.save(newTeacher);
+    }
+
+    public DanceTeacher getById(int id) {
+        return teacherRepository.findById(id);
+    }
+
+    public void delete(int id) {
+        teacherRepository.delete(id);
+    }
+
+    public void update(DanceTeacher danceTeacher) {
+        teacherRepository.update(danceTeacher);
     }
 }

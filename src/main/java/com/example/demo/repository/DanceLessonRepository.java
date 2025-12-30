@@ -1,29 +1,43 @@
 package com.example.demo.repository;
 
-import com.example.demo.models.DanceLesson;
-
+import com.example.demo.model.DanceLesson;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import lombok.RequiredArgsConstructor;
+import jakarta.persistence.TypedQuery;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Stateless
-@RequiredArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
 public class DanceLessonRepository {
-       @PersistenceContext
-    private EntityManager em;
+    @PersistenceContext(unitName = "postgres")
+    private EntityManager entityManager;
 
-    public List<DanceLesson> getAll() {
-        return em.createQuery(
-                        "SELECT n FROM DanceLesson n",
-                        DanceLesson.class)
-                .getResultList();
+    public void save(DanceLesson lesson) {
+        entityManager.persist(lesson);
     }
 
-    public void  save(DanceLesson newLesson){
-        em.persist(newLesson);
-        em.flush();
+    public DanceLesson update(DanceLesson lesson) {
+        return entityManager.merge(lesson);
+    }
+
+    public void delete(int id) {
+        DanceLesson lesson = entityManager.find(DanceLesson.class, id);
+        if (lesson != null) {
+            entityManager.remove(lesson);
+        }
+    }
+
+    public List<DanceLesson> findAll() {
+        TypedQuery<DanceLesson> query = entityManager.createQuery(
+                "SELECT dl FROM DanceLesson dl", DanceLesson.class);
+        return query.getResultList();
+    }
+
+    public DanceLesson findById(int id) {
+        return entityManager.find(DanceLesson.class, id);
     }
 }
